@@ -606,7 +606,7 @@ export default function Dashboard({
                   <div className="catalog-card-glow" style={{ background: 'radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 70%)' }}></div>
                   <div className="catalog-card-body">
                     <div className="game-icon-circle chess-icon" style={{ background: 'rgba(255, 0, 127, 0.1)', color: 'var(--color-x)' }}>
-                      👑
+                      <span className="icon-emoji crown-emoji">👑</span>
                     </div>
                     <h3 className="game-card-title">Cosmic Chess</h3>
                     <p className="game-card-desc">
@@ -628,7 +628,7 @@ export default function Dashboard({
                 <div className="game-catalog-card disabled-card">
                   <div className="catalog-card-body">
                     <div className="game-icon-circle battleship-icon">
-                      🚀
+                      <span className="icon-emoji rocket-emoji">🚀</span>
                     </div>
                     <h3 className="game-card-title">Galaxy Battleship</h3>
                     <p className="game-card-desc">
