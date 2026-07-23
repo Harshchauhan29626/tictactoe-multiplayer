@@ -46,12 +46,16 @@ export default function Dashboard({
     setActiveGame(null);
     setGameMode(null);
     setAiDifficulty(null);
+    if (room && handleLeaveRoom) {
+      handleLeaveRoom();
+    }
   };
 
   const handleLaunchGame = (gameId) => {
     if (gameId === 'tictactoe' || gameId === 'chess') {
       setActiveGame(gameId);
       setGameMode('select');
+      setCurrentTab('games');
     }
   };
 
@@ -71,6 +75,9 @@ export default function Dashboard({
     setActiveGame(null);
     setGameMode(null);
     setAiDifficulty(null);
+    if (room && handleLeaveRoom) {
+      handleLeaveRoom();
+    }
   };
 
   const handleBackToModeSelect = () => {
@@ -100,21 +107,21 @@ export default function Dashboard({
         <nav className="sidebar-nav">
           <button
             onClick={() => navigateToTab('home')}
-            className={`nav-item ${currentTab === 'home' && !activeGame ? 'active' : ''}`}
+            className={`nav-item ${currentTab === 'home' ? 'active' : ''}`}
           >
             <span className="nav-icon">🏠</span>
             <span className="nav-label">Dashboard</span>
           </button>
           <button
             onClick={() => navigateToTab('games')}
-            className={`nav-item ${currentTab === 'games' || activeGame ? 'active' : ''}`}
+            className={`nav-item ${currentTab === 'games' ? 'active' : ''}`}
           >
             <span className="nav-icon">🎮</span>
             <span className="nav-label">Game Hub</span>
           </button>
           <button
             onClick={() => navigateToTab('leaderboard')}
-            className={`nav-item ${currentTab === 'leaderboard' && !activeGame ? 'active' : ''}`}
+            className={`nav-item ${currentTab === 'leaderboard' ? 'active' : ''}`}
           >
             <span className="nav-icon">🏆</span>
             <span className="nav-label">Leaderboard</span>
@@ -445,7 +452,6 @@ export default function Dashboard({
             <div className="tab-home-grid">
               {/* Quick Profile Summary Banner */}
               <section className="profile-banner-card">
-                <div className="banner-glow-effect"></div>
                 <div className="banner-details">
                   <h3>Glad to see you, {user?.username}!</h3>
                   <p>Check your statistics below, review active leaderboard spots, or launch your next game.</p>
@@ -508,12 +514,16 @@ export default function Dashboard({
                 <div className="overview-card leaderboard-preview">
                   <div className="card-header-row">
                     <h4>🏆 Top Contenders</h4>
-                    <button onClick={() => setCurrentTab('leaderboard')} className="btn-text-link">
+                    <button onClick={() => navigateToTab('leaderboard')} className="btn-text-link">
                       View All
                     </button>
                   </div>
                   {leaderboard.length === 0 ? (
-                    <p className="no-records-text">No matches played yet. Be the first!</p>
+                    <div className="no-records-empty-box">
+                      <span className="empty-trophy-icon">🏆</span>
+                      <p className="no-records-text">No match records found yet.</p>
+                      <span className="empty-subtext">Play a match to claim the #1 spot on the leaderboard!</span>
+                    </div>
                   ) : (
                     <div className="mini-leaderboard-list">
                       {leaderboard.slice(0, 3).map((record, index) => (
@@ -539,9 +549,60 @@ export default function Dashboard({
                 {/* Quick Launch Panel */}
                 <div className="overview-card quick-launch-card">
                   <h4>🎮 Instant Match</h4>
-                  <p>Jump right back into action. Play a quick Tic-Tac-Toe battle.</p>
-                  <div className="quick-launch-action">
-                    <div className="quick-launch-logo">
+                  <p>Select an arena below to jump directly into action.</p>
+                  <div className="quick-launch-list">
+                    <div className="quick-launch-action">
+                      <div className="quick-launch-logo">
+                        <div className="xo-logo-container">
+                          <svg className="svg-logo svg-x-logo" viewBox="0 0 50 50">
+                            <line x1="12" y1="12" x2="38" y2="38" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+                            <line x1="38" y1="12" x2="12" y2="38" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
+                          </svg>
+                          <svg className="svg-logo svg-o-logo" viewBox="0 0 50 50">
+                            <circle cx="25" cy="25" r="13" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" fill="none" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div className="quick-launch-details">
+                        <h5>Tic-Tac-Toe Live</h5>
+                        <p>Multiplayer & AI Modes</p>
+                      </div>
+                      <button onClick={() => handleLaunchGame('tictactoe')} className="btn-launch-round" title="Play Tic-Tac-Toe">
+                        ▶
+                      </button>
+                    </div>
+
+                    <div className="quick-launch-action">
+                      <div className="quick-launch-logo chess-quick-logo">
+                        <span className="crown-emoji">👑</span>
+                      </div>
+                      <div className="quick-launch-details">
+                        <h5>Cosmic Chess</h5>
+                        <p>Space Battles & AI</p>
+                      </div>
+                      <button onClick={() => handleLaunchGame('chess')} className="btn-launch-round btn-chess-launch" title="Play Chess">
+                        ▶
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : currentTab === 'games' ? (
+            /* GAME CATALOG TAB */
+            <div className="catalog-container">
+              <div className="catalog-header-bar">
+                <h2 className="catalog-title">🎮 Game Arenas</h2>
+                <p className="catalog-subtitle">
+                  Browse our collection of multiplayer games. Select an arena to jump into online battles or train offline vs AI!
+                </p>
+              </div>
+              <div className="catalog-grid">
+                {/* TIC-TAC-TOE CARD */}
+                <div className="game-catalog-card active-card">
+                  <div className="catalog-card-glow tictactoe-glow"></div>
+                  <div className="catalog-card-body">
+                    <div className="game-icon-circle">
                       <div className="xo-logo-container">
                         <svg className="svg-logo svg-x-logo" viewBox="0 0 50 50">
                           <line x1="12" y1="12" x2="38" y2="38" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
@@ -552,42 +613,9 @@ export default function Dashboard({
                         </svg>
                       </div>
                     </div>
-                    <div className="quick-launch-details">
-                      <h5>Tic-Tac-Toe Live</h5>
-                      <p>Multiplayer Matchmaking</p>
-                    </div>
-                    <button onClick={() => handleLaunchGame('tictactoe')} className="btn-launch-round">
-                      ▶
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : currentTab === 'games' ? (
-            /* GAME CATALOG TAB */
-            <div className="catalog-container">
-              <p className="catalog-subtitle">
-                Browse our collection of multiplayer games. More arenas are currently in development!
-              </p>
-              <div className="catalog-grid">
-                {/* TIC-TAC-TOE CARD */}
-                <div className="game-catalog-card active-card">
-                  <div className="catalog-card-glow"></div>
-                  <div className="catalog-card-body">
-                    <div className="game-icon-circle">
-                      <div className="xo-logo-container">
-                        <svg className="svg-logo svg-x-logo" viewBox="0 0 50 50">
-                          <line x1="12" y1="12" x2="38" y2="38" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" />
-                          <line x1="38" y1="12" x2="12" y2="38" stroke="currentColor" stroke-width="6.5" strokeLinecap="round" />
-                        </svg>
-                        <svg className="svg-logo svg-o-logo" viewBox="0 0 50 50">
-                          <circle cx="25" cy="25" r="13" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-                        </svg>
-                      </div>
-                    </div>
                     <h3 className="game-card-title">Tic-Tac-Toe Live</h3>
                     <p className="game-card-desc">
-                      Classic 3x3 strategy game. Play against others online in live real-time sessions.
+                      Classic 3x3 strategy game. Play against others online in live real-time sessions or challenge AI.
                     </p>
                     <div className="game-card-footer">
                       <span className="game-status-pill online">PLAYABLE</span>
@@ -603,9 +631,9 @@ export default function Dashboard({
 
                 {/* COSMIC CHESS */}
                 <div className="game-catalog-card active-card">
-                  <div className="catalog-card-glow" style={{ background: 'radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 70%)' }}></div>
+                  <div className="catalog-card-glow chess-glow"></div>
                   <div className="catalog-card-body">
-                    <div className="game-icon-circle chess-icon" style={{ background: 'rgba(255, 0, 127, 0.1)', color: 'var(--color-x)' }}>
+                    <div className="game-icon-circle chess-icon">
                       <span className="icon-emoji crown-emoji">👑</span>
                     </div>
                     <h3 className="game-card-title">Cosmic Chess</h3>
@@ -616,7 +644,7 @@ export default function Dashboard({
                       <span className="game-status-pill online">PLAYABLE</span>
                       <button
                         onClick={() => handleLaunchGame('chess')}
-                        className="btn-launch-game-card"
+                        className="btn-launch-game-card btn-chess-card"
                       >
                         Play Now
                       </button>
