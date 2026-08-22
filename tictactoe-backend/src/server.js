@@ -7,9 +7,14 @@ require('dotenv').config();
 const app = express();
 const server = http.createServer(app);
 
+// Dynamic CORS configuration
+const corsOrigin = (process.env.CLIENT_URL === '*' || !process.env.CLIENT_URL) 
+  ? (origin, callback) => callback(null, true) 
+  : process.env.CLIENT_URL;
+
 // Enable CORS for REST API endpoints
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: corsOrigin,
   credentials: true
 }));
 
@@ -18,7 +23,7 @@ app.use(express.json());
 
 // Basic health check endpoint
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK', message: 'Tic-Tac-Toe Backend is running' });
+  res.status(200).json({ status: 'OK', message: 'Tic-Tac-Toe Backend is running', timestamp: new Date().toISOString() });
 });
 
 // API Routes
@@ -34,7 +39,7 @@ app.get('/api/stats/me', authenticateToken, statsController.getMyStats);
 // Configure Socket.io with CORS
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: corsOrigin,
     methods: ['GET', 'POST'],
     credentials: true
   }

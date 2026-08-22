@@ -2,9 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useSocket } from './context/SocketContext';
 import AuthPage from './components/AuthPage';
 import Dashboard from './components/Dashboard';
+import { API_BASE } from './config';
 import './App.css';
-
-const API_BASE = 'http://localhost:5000/api';
 
 function App() {
   const { socket, isConnected } = useSocket();

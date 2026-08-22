@@ -28,6 +28,9 @@ const register = async (req, res) => {
       const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, { expiresIn: '24h' });
       return res.status(201).json({ message: 'User registered successfully', token, user });
     } catch (dbErr) {
+      if (dbErr.code === '23505') {
+        return res.status(400).json({ error: 'Username already taken' });
+      }
       console.warn('PostgreSQL unavailable for register. Falling back to in-memory.', dbErr.message);
 
       // Fallback in-memory
