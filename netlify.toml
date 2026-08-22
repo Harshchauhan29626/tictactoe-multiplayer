@@ -1,0 +1,7 @@
+[build]
+  base = "tictactoe-frontend"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NPM_FLAGS = "--production=false"
