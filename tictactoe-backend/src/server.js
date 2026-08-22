@@ -7,14 +7,9 @@ require('dotenv').config();
 const app = express();
 const server = http.createServer(app);
 
-// Dynamic CORS configuration
-const corsOrigin = (process.env.CLIENT_URL === '*' || !process.env.CLIENT_URL) 
-  ? (origin, callback) => callback(null, true) 
-  : process.env.CLIENT_URL;
-
-// Enable CORS for REST API endpoints
+// Dynamic CORS configuration accepting any requesting origin with credentials
 app.use(cors({
-  origin: corsOrigin,
+  origin: true,
   credentials: true
 }));
 
@@ -36,10 +31,10 @@ app.post('/api/auth/login', authController.login);
 app.get('/api/stats/leaderboard', statsController.getLeaderboard);
 app.get('/api/stats/me', authenticateToken, statsController.getMyStats);
 
-// Configure Socket.io with CORS
+// Configure Socket.io with CORS accepting any origin
 const io = new Server(server, {
   cors: {
-    origin: corsOrigin,
+    origin: true,
     methods: ['GET', 'POST'],
     credentials: true
   }

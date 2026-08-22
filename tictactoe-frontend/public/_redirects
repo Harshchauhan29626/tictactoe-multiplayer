@@ -1,0 +1,4 @@
+# Netlify proxy redirects to bypass Mixed Content (HTTPS -> HTTP) and CORS
+/api/*  http://13.51.69.152/api/:splat  200!
+/socket.io/*  http://13.51.69.152/socket.io/:splat  200!
+/*  /index.html  200
